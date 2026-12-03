@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Exercise: oedometric compression of a confined cylindrical specimen">
+
+<title>Oedometric compression – Baris Telmen</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../../">
+<link href="../../../../teaching/courses/elasticite-lineaire/worked-examples/05-thermoelasticite.html" rel="next">
+<link href="../../../../teaching/courses/elasticite-lineaire/worked-examples/03-traction-cube.html" rel="prev">
+<link href="../../../../assets/images/baris.png" rel="icon" type="image/png">
+<script src="../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-e02e479d25f0a4a5979a5a33258b8987.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../../site_libs/bootstrap/bootstrap-da05814a24cb856fde78d82f061dc2dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../../../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+<style>
+figcaption { text-align: center; }
+</style>
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../../index.html">
+    <span class="navbar-title">Baris Telmen</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../research/index.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../../../teaching/index.html" aria-current="page"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../supervision/index.html"> 
+<span class="menu-text">Supervision</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../publications/index.html"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../contact/index.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Oedometric compression</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">← All courses</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Worked examples</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/01-square-shear.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Shear of a square block</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/02-isotropic-traction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Isotropic traction of a cube</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/03-traction-cube.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Traction on a cube</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/04-compression-oedometrique.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Oedometric compression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/05-thermoelasticite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Thermoelasticity of a confined cylinder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/06-torsion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Torsion of a cylindrical bar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/07-pressure-vessel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sizing a pressure vessel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/08-heavy-block.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Heavy block on a rigid support</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/09-quenched-sphere.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quenching of a solid sphere</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/10-dam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Approximate solution for a dam</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/11-sandwich-beam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sandwich beam in uniaxial traction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/12-apparent-stiffness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bounds on the apparent stiffness of a clamped block</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/13-torsion-bounds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bounds on the torsional inertia of a beam</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Other examples</span></span>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#description-of-the-problem" id="toc-description-of-the-problem" class="nav-link active" data-scroll-target="#description-of-the-problem">Description of the problem</a></li>
+  <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions">Questions</a></li>
+  <li><a href="#resolution-strategy" id="toc-resolution-strategy" class="nav-link" data-scroll-target="#resolution-strategy">Resolution strategy</a></li>
+  <li><a href="#solution" id="toc-solution" class="nav-link" data-scroll-target="#solution">Solution</a>
+  <ul class="collapse">
+  <li><a href="#boundary-conditions" id="toc-boundary-conditions" class="nav-link" data-scroll-target="#boundary-conditions">Boundary conditions</a></li>
+  <li><a href="#assumptions" id="toc-assumptions" class="nav-link" data-scroll-target="#assumptions">Assumptions</a></li>
+  <li><a href="#coordinate-system" id="toc-coordinate-system" class="nav-link" data-scroll-target="#coordinate-system">Coordinate system</a></li>
+  <li><a href="#procedure" id="toc-procedure" class="nav-link" data-scroll-target="#procedure">Procedure</a>
+  <ul class="collapse">
+  <li><a href="#step-1-postulate-the-displacement-field-question-2" id="toc-step-1-postulate-the-displacement-field-question-2" class="nav-link" data-scroll-target="#step-1-postulate-the-displacement-field-question-2">Step 1: Postulate the displacement field (Question 2)</a></li>
+  <li><a href="#step-2-recall-the-definition-of-the-strain-tensor-question-3" id="toc-step-2-recall-the-definition-of-the-strain-tensor-question-3" class="nav-link" data-scroll-target="#step-2-recall-the-definition-of-the-strain-tensor-question-3">Step 2: Recall the definition of the strain tensor (Question 3)</a></li>
+  <li><a href="#step-3-compute-the-displacement-gradient" id="toc-step-3-compute-the-displacement-gradient" class="nav-link" data-scroll-target="#step-3-compute-the-displacement-gradient">Step 3: Compute the displacement gradient</a></li>
+  <li><a href="#step-4-compute-the-strain-tensor" id="toc-step-4-compute-the-strain-tensor" class="nav-link" data-scroll-target="#step-4-compute-the-strain-tensor">Step 4: Compute the strain tensor</a></li>
+  <li><a href="#step-5-compute-the-stress-tensor" id="toc-step-5-compute-the-stress-tensor" class="nav-link" data-scroll-target="#step-5-compute-the-stress-tensor">Step 5: Compute the stress tensor</a></li>
+  <li><a href="#step-6-write-the-equilibrium-equation-question-4" id="toc-step-6-write-the-equilibrium-equation-question-4" class="nav-link" data-scroll-target="#step-6-write-the-equilibrium-equation-question-4">Step 6: Write the equilibrium equation (Question 4)</a></li>
+  <li><a href="#step-7-apply-the-equilibrium-equation" id="toc-step-7-apply-the-equilibrium-equation" class="nav-link" data-scroll-target="#step-7-apply-the-equilibrium-equation">Step 7: Apply the equilibrium equation</a></li>
+  <li><a href="#step-8-identify-a-and-b" id="toc-step-8-identify-a-and-b" class="nav-link" data-scroll-target="#step-8-identify-a-and-b">Step 8: Identify <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></a></li>
+  <li><a href="#step-9-express-the-stress-tensor-as-a-function-of-p" id="toc-step-9-express-the-stress-tensor-as-a-function-of-p" class="nav-link" data-scroll-target="#step-9-express-the-stress-tensor-as-a-function-of-p">Step 9: Express the stress tensor as a function of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></a></li>
+  <li><a href="#step-10-deduce-the-displacement-field-question-5" id="toc-step-10-deduce-the-displacement-field-question-5" class="nav-link" data-scroll-target="#step-10-deduce-the-displacement-field-question-5">Step 10: Deduce the displacement field (Question 5)</a></li>
+  <li><a href="#step-11-find-the-pressure-q-on-the-lateral-wall-question-6" id="toc-step-11-find-the-pressure-q-on-the-lateral-wall-question-6" class="nav-link" data-scroll-target="#step-11-find-the-pressure-q-on-the-lateral-wall-question-6">Step 11: Find the pressure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> on the lateral wall (Question 6)</a></li>
+  <li><a href="#step-12-simplify-for-a-quasi-incompressible-material-question-7" id="toc-step-12-simplify-for-a-quasi-incompressible-material-question-7" class="nav-link" data-scroll-target="#step-12-simplify-for-a-quasi-incompressible-material-question-7">Step 12: Simplify for a quasi-incompressible material (Question 7)</a></li>
+  <li><a href="#step-13-propose-an-experimental-strategy-to-identify-k" id="toc-step-13-propose-an-experimental-strategy-to-identify-k" class="nav-link" data-scroll-target="#step-13-propose-an-experimental-strategy-to-identify-k">Step 13: Propose an experimental strategy to identify <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></a></li>
+  <li><a href="#step-14-interpret-the-result" id="toc-step-14-interpret-the-result" class="nav-link" data-scroll-target="#step-14-interpret-the-result">Step 14: Interpret the result</a></li>
+  </ul></li>
+  <li><a href="#final-results" id="toc-final-results" class="nav-link" data-scroll-target="#final-results">Final results</a></li>
+  <li><a href="#numerical-results" id="toc-numerical-results" class="nav-link" data-scroll-target="#numerical-results">Numerical results</a></li>
+  <li><a href="#used-mathematical-operators" id="toc-used-mathematical-operators" class="nav-link" data-scroll-target="#used-mathematical-operators">Used mathematical operators</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">Oedometric compression</h1>
+</div>
+
+<div>
+  <div class="description">
+    Exercise: oedometric compression of a confined cylindrical specimen
+  </div>
+</div>
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Official exercise solutions might differ. Check both the assumptions and the final result.</p>
+</div>
+</div>
+<div id="fig-problem" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-problem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../misc/compression-oedometrique.png" class="img-fluid figure-img" style="width:30.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-problem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Oedometric compression.
+</figcaption>
+</figure>
+</div>
+<section id="description-of-the-problem" class="level1">
+<h1>Description of the problem</h1>
+<p>A cylindrical specimen of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> and height <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>, made of a linear, isotropic, elastic material, is compressed by a pressure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> inside a cavity assumed to be undeformable. There is no friction on the lateral walls. The effect of body forces is neglected compared with the effect of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.</p>
+<p>The origin <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math> is at the center of the base, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><annotation encoding="application/x-tex">\mathbf{e}_z</annotation></semantics></math> is along the axis of the cylinder, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><annotation encoding="application/x-tex">\mathbf{e}_r</annotation></semantics></math> is the radial direction.</p>
+</section>
+<section id="questions" class="level1">
+<h1>Questions</h1>
+<ol type="1">
+<li>Write the boundary conditions of the problem as equations, stating the surface concerned by each one.</li>
+<li>Postulate the form of the displacement field.</li>
+<li>Deduce the strain tensor, then the stress tensor.</li>
+<li>Using the local equilibrium equation and the boundary conditions, express the stress tensor as a function of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.</li>
+<li>Deduce the displacement field.</li>
+<li>Show that at every point of the lateral surface of the cylinder in contact with the specimen, there is a pressure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> exerted by the specimen on the walls of the cylinder.</li>
+<li>Elastomers are quasi-incompressible. Under these conditions, simplify the solution obtained in the previous questions. Propose an experimental strategy to identify the parameter <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>.</li>
+<li>For a rubber specimen with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">R = 2</annotation></semantics></math> cm, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">h = 5</annotation></semantics></math> cm, Young’s modulus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">E = 20</annotation></semantics></math> MPa and Poisson’s ratio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>0.49</mn></mrow><annotation encoding="application/x-tex">\nu = 0.49</annotation></semantics></math>, under a pressure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">P = 50</annotation></semantics></math> MPa, calculate:
+<ul>
+<li>the displacement field in the material,</li>
+<li>the stress state in the specimen,</li>
+<li>the pressure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.</li>
+</ul></li>
+</ol>
+</section>
+<section id="resolution-strategy" class="level1">
+<h1>Resolution strategy</h1>
+<p>Before computing anything, we decide <strong>how</strong> to solve the problem. Every problem of linear elasticity links three fields, the displacement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒖</mi><annotation encoding="application/x-tex">\mathbf{u}</annotation></semantics></math>, the strain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝜺</mi><annotation encoding="application/x-tex">\boldsymbol{\varepsilon}</annotation></semantics></math> and the stress <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝝈</mi><annotation encoding="application/x-tex">\boldsymbol{\sigma}</annotation></semantics></math>, through two relations: the kinematics and Hooke’s law. Each end of this chain has its own admissibility check. The diagram below is the same for every worked example; the path followed in this exercise is highlighted.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-strategy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-strategy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+<pre class="mermaid mermaid-js" data-label="fig-strategy">%%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 30, "padding": 8}, "themeVariables": {"fontSize": "15px"}}}%%
+flowchart TD
+  G["Given field&lt;br/&gt;+ boundary conditions"] --&gt; Q{"Exact or&lt;br/&gt;approached?"}
+
+  Q --&gt;|exact| CH
+  subgraph CH ["Exact: along the chain"]
+    direction TB
+    U["Displacement u&lt;br/&gt;&lt;b&gt;CA&lt;/b&gt;: displacement BCs"] &lt;--&gt;|"kinematics (HPP)&lt;br/&gt;ε = ½(∇u + ∇uᵀ)"| E["Strain ε"]
+    E &lt;--&gt;|"Hooke's law&lt;br/&gt;σ = 2με + λ tr(ε) I"| S["Stress σ&lt;br/&gt;&lt;b&gt;SA&lt;/b&gt;: div σ + f = 0&lt;br/&gt;and force BCs"]
+  end
+  CH --&gt; X["CA and SA&lt;br/&gt;→ unique exact solution"]
+
+  Q --&gt;|approached| F{"Family of&lt;br/&gt;fields"}
+  F --&gt;|"CA family u*"| W["Minimize W(u*)&lt;br/&gt;→ upper bound"]
+  F --&gt;|"SA family σ*"| WC["Minimize Wᶜ(σ*)&lt;br/&gt;→ lower bound"]
+
+  classDef step fill:#f6f7f9,stroke:#c9ced8,color:#8a93a3
+  classDef path fill:#dbe5fd,stroke:#1f4fd8,stroke-width:2px,color:#0f1b2d
+  classDef start fill:#dbe5fd,stroke:#e8590c,stroke-width:3px,color:#0f1b2d
+  class G,Q,U,E,S,X,F,W,WC step
+  class G,Q,E,S,X path
+  class U start
+  style CH fill:#f8faff,stroke:#1f4fd8,stroke-width:1px
+  linkStyle 0,1,2,3,4 stroke:#1f4fd8,stroke-width:2.5px
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-strategy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Resolution strategy. Blue: the path followed in this exercise. Orange border: the starting point (the given or postulated field, or the family of fields).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>How to read it.</strong> The statement gives one field (here or in a question) and the boundary conditions. If the exact solution is wanted, we start from the given field and go along the chain to the other end: from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒖</mi><annotation encoding="application/x-tex">\mathbf{u}</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝝈</mi><annotation encoding="application/x-tex">\boldsymbol{\sigma}</annotation></semantics></math>, or from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝝈</mi><annotation encoding="application/x-tex">\boldsymbol{\sigma}</annotation></semantics></math> back to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒖</mi><annotation encoding="application/x-tex">\mathbf{u}</annotation></semantics></math>. On the way, the equilibrium equation and the boundary conditions fix the unknowns. When the displacement is kinematically admissible (CA) and the stress statically admissible (SA), the solution is the unique exact one. If only an estimate is possible, we take a family of fields instead, and minimize an energy to get a bound.</p>
+<p><strong>The path in this exercise:</strong></p>
+<ol type="1">
+<li><strong>Given field.</strong> No field is given: we <strong>postulate</strong> the displacement from the geometry. The wall and the base only let the specimen move vertically, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo>=</mo><msub><mi>u</mi><mi>z</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{u} = u_z(z)\,\mathbf{e}_z</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>z</mi></msub><annotation encoding="application/x-tex">u_z</annotation></semantics></math> unknown (Step 1).</li>
+<li><strong>Exact solution, starting from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒖</mi><annotation encoding="application/x-tex">\mathbf{u}</annotation></semantics></math></strong> (down the chain).
+<ul>
+<li>The postulated form already satisfies the wall condition <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>r</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_r = 0</annotation></semantics></math> (Step 1).</li>
+<li>Kinematics: the only strain is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><mo>=</mo><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub><mi>/</mi><mi>∂</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">\varepsilon_{zz} = \partial u_z / \partial z</annotation></semantics></math> (Steps 2 to 4).</li>
+<li>Hooke’s law: the stress in terms of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>z</mi></msub><annotation encoding="application/x-tex">u_z</annotation></semantics></math> (Step 5).</li>
+<li>Equilibrium: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">div</mi><mo>⁡</mo></mrow><mi mathvariant="bold-italic">𝝈</mi><mo>=</mo><mn mathvariant="bold">𝟎</mn></mrow><annotation encoding="application/x-tex">\operatorname{div} \boldsymbol{\sigma} = \mathbf{0}</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>z</mi></msub><mo>=</mo><mi>a</mi><mi>z</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">u_z = az + b</annotation></semantics></math> (Steps 6 and 7). The fixed base gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b = 0</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒖</mi><annotation encoding="application/x-tex">\mathbf{u}</annotation></semantics></math> is <strong>CA</strong>, and the pressure on the top gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝝈</mi><annotation encoding="application/x-tex">\boldsymbol{\sigma}</annotation></semantics></math> is <strong>SA</strong> (Step 8).</li>
+</ul></li>
+<li><strong>Unique solution.</strong> Steps 9 and 10 write the stress and the displacement; Steps 11 to 14 use them.</li>
+</ol>
+</section>
+<section id="solution" class="level1">
+<h1>Solution</h1>
+<section id="boundary-conditions" class="level2">
+<h2 class="anchored" data-anchor-id="boundary-conditions">Boundary conditions</h2>
+<p><em>This section answers Question 1.</em> The specimen has three surfaces: the base, the top and the lateral surface. For each one we give its outward normal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒏</mi><annotation encoding="application/x-tex">\mathbf{n}</annotation></semantics></math>; the stress vector on it is</p>
+<p><span id="eq-stress-vector"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑻</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒏</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="bold-italic">𝝈</mi><mo>⋅</mo><mi mathvariant="bold-italic">𝒏</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\mathbf{T}(\mathbf{n}) = \boldsymbol{\sigma} \cdot \mathbf{n}
+ \qquad(1)</annotation></semantics></math></span></p>
+<p><strong>Base, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z = 0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒏</mi><mo>=</mo><mi>−</mi><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{n} = -\mathbf{e}_z</annotation></semantics></math>.</strong> The base is fixed on the bottom of the cavity:</p>
+<p><span id="eq-bc-base"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn mathvariant="bold">𝟎</mn><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\mathbf{u}(r, \theta, 0) = \mathbf{0}
+ \qquad(2)</annotation></semantics></math></span></p>
+<p>No stress is prescribed here: the bottom of the cavity exerts an unknown reaction.</p>
+<p><strong>Top surface, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">z = h</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒏</mi><mo>=</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{n} = \mathbf{e}_z</annotation></semantics></math>.</strong> The pressure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> is applied:</p>
+<p><span id="eq-bc-top"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑻</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>P</mi><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\mathbf{T}(\mathbf{e}_z) = -P \, \mathbf{e}_z
+ \qquad(3)</annotation></semantics></math></span></p>
+<p><strong>Lateral surface, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">r = R</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒏</mi><mo>=</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{n} = \mathbf{e}_r</annotation></semantics></math>.</strong> The rigid wall prevents radial movement:</p>
+<p><span id="eq-bc-wall"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>,</mo><mi>θ</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\mathbf{u}(R, \theta, z) \cdot \mathbf{e}_r = 0
+ \qquad(4)</annotation></semantics></math></span></p>
+<p>There is no friction, so there is no tangential stress around the wall:</p>
+<p><span id="eq-bc-friction-theta"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑻</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>θ</mi></msub><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\mathbf{T}(\mathbf{e}_r) \cdot \mathbf{e}_\theta = 0
+ \qquad(5)</annotation></semantics></math></span></p>
+<p>and there is no tangential stress toward the top:</p>
+<p><span id="eq-bc-friction-z"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑻</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\mathbf{T}(\mathbf{e}_r) \cdot \mathbf{e}_z = 0
+ \qquad(6)</annotation></semantics></math></span></p>
+<p>The normal part <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑻</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{T}(\mathbf{e}_r) \cdot \mathbf{e}_r</annotation></semantics></math> is not prescribed: it is the unknown reaction of the wall, found in Question 6.</p>
+</section>
+<section id="assumptions" class="level2">
+<h2 class="anchored" data-anchor-id="assumptions">Assumptions</h2>
+<ul>
+<li><strong>Axisymmetric problem</strong>: nothing depends on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>.</li>
+<li><strong>Rigid wall and fixed base</strong>: the cavity does not deform.</li>
+<li><strong>No friction</strong> on the lateral wall.</li>
+<li><strong>Static equilibrium, no body forces</strong>: acceleration and body forces are neglected.</li>
+<li><strong>Small perturbations hypothesis (HPP)</strong>: displacements and strains are small, so we use the linearized strain tensor and write the equations on the initial shape (<em>hypothèse des petites perturbations</em>).</li>
+<li><strong>Linear, isotropic, elastic material</strong> with Lamé coefficients <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>.</li>
+</ul>
+</section>
+<section id="coordinate-system" class="level2">
+<h2 class="anchored" data-anchor-id="coordinate-system">Coordinate system</h2>
+<p>We use cylindrical coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(r, \theta, z)</annotation></semantics></math> with the local basis <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo>,</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>θ</mi></msub><mo>,</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\mathbf{e}_r, \mathbf{e}_\theta, \mathbf{e}_z)</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math> at the center of the base. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><annotation encoding="application/x-tex">\mathbf{e}_z</annotation></semantics></math> is along the axis of the cylinder, and the indices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1, 2, 3</annotation></semantics></math> refer to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>θ</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">r, \theta, z</annotation></semantics></math>: for instance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mn>11</mn></msub><mo>=</mo><msub><mi>σ</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma_{11} = \sigma_{rr}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mn>33</mn></msub><mo>=</mo><msub><mi>σ</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma_{33} = \sigma_{zz}</annotation></semantics></math>. The specimen occupies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>r</mi><mo>≤</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">0 \le r \le R</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>&lt;</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">0 \le \theta &lt; 2\pi</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">0 \le z \le h</annotation></semantics></math>.</p>
+</section>
+<section id="procedure" class="level2">
+<h2 class="anchored" data-anchor-id="procedure">Procedure</h2>
+<section id="step-1-postulate-the-displacement-field-question-2" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-postulate-the-displacement-field-question-2">Step 1: Postulate the displacement field (Question 2)</h3>
+<p>Checking the system, we can easily say that the wall blocks radial movement, nothing makes the material turn around the axis, and the top and bottom surfaces move only along <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><annotation encoding="application/x-tex">\mathbf{e}_z</annotation></semantics></math>. The displacement is therefore vertical and depends only on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>:</p>
+<p><span id="eq-displacement-vector"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>u</mi><mi>z</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\mathbf{u}(r, \theta, z) =
+\begin{bmatrix} 0 \\ 0 \\ u_z(z) \end{bmatrix}
+ \qquad(7)</annotation></semantics></math></span></p>
+<p>which is the same as</p>
+<p><span id="eq-displacement"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>u</mi><mi>z</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\mathbf{u}(r, \theta, z) = u_z(z) \, \mathbf{e}_z
+ \qquad(8)</annotation></semantics></math></span></p>
+<p><strong>Shortcut:</strong> since there is no friction, we can already expect a single non-zero strain:</p>
+<p><span id="eq-strain-shortcut"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝜺</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mn>33</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\boldsymbol{\varepsilon} =
+\begin{bmatrix}
+0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; \varepsilon_{33}
+\end{bmatrix}
+ \qquad(9)</annotation></semantics></math></span></p>
+<p>The next steps confirm this result.</p>
+</section>
+<section id="step-2-recall-the-definition-of-the-strain-tensor-question-3" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-recall-the-definition-of-the-strain-tensor-question-3">Step 2: Recall the definition of the strain tensor (Question 3)</h3>
+<p>We use HPP, so that</p>
+<p><span id="eq-strain-definition"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝜺</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>∇</mi><mi mathvariant="bold-italic">𝒖</mi><mo>+</mo><mi>∇</mi><msup><mi mathvariant="bold-italic">𝒖</mi><mi>T</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\boldsymbol{\varepsilon} = \frac{1}{2}\left(\nabla \mathbf{u} + \nabla \mathbf{u}^{T}\right)
+ \qquad(10)</annotation></semantics></math></span></p>
+<p>In cylindrical coordinates, the displacement gradient is written below with the comma notation, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>r</mi><mo>,</mo><mi>θ</mi></mrow></msub><mo>=</mo><mi>∂</mi><msub><mi>u</mi><mi>r</mi></msub><mi>/</mi><mi>∂</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">u_{r,\theta} = \partial u_r / \partial \theta</annotation></semantics></math>:</p>
+<p><span id="eq-gradient-definition"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi mathvariant="bold-italic">𝒖</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>u</mi><mrow><mi>r</mi><mo>,</mo><mi>r</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><msub><mi>u</mi><mrow><mi>r</mi><mo>,</mo><mi>θ</mi></mrow></msub><mo>−</mo><mstyle displaystyle="true"><mfrac><msub><mi>u</mi><mi>θ</mi></msub><mi>r</mi></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>u</mi><mrow><mi>r</mi><mo>,</mo><mi>z</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>u</mi><mrow><mi>θ</mi><mo>,</mo><mi>r</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><msub><mi>u</mi><mrow><mi>θ</mi><mo>,</mo><mi>θ</mi></mrow></msub><mo>+</mo><mstyle displaystyle="true"><mfrac><msub><mi>u</mi><mi>r</mi></msub><mi>r</mi></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>u</mi><mrow><mi>θ</mi><mo>,</mo><mi>z</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>u</mi><mrow><mi>z</mi><mo>,</mo><mi>r</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><msub><mi>u</mi><mrow><mi>z</mi><mo>,</mo><mi>θ</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>u</mi><mrow><mi>z</mi><mo>,</mo><mi>z</mi></mrow></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>11</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\nabla \mathbf{u} =
+\begin{bmatrix}
+u_{r,r} &amp; \dfrac{1}{r}u_{r,\theta} - \dfrac{u_\theta}{r} &amp; u_{r,z} \\[8pt]
+u_{\theta,r} &amp; \dfrac{1}{r}u_{\theta,\theta} + \dfrac{u_r}{r} &amp; u_{\theta,z} \\[8pt]
+u_{z,r} &amp; \dfrac{1}{r}u_{z,\theta} &amp; u_{z,z}
+\end{bmatrix}
+ \qquad(11)</annotation></semantics></math></span></p>
+</section>
+<section id="step-3-compute-the-displacement-gradient" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-compute-the-displacement-gradient">Step 3: Compute the displacement gradient</h3>
+<p>In <a href="#eq-displacement" class="quarto-xref">Equation&nbsp;8</a>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>r</mi></msub><mo>=</mo><msub><mi>u</mi><mi>θ</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_r = u_\theta = 0</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>z</mi></msub><annotation encoding="application/x-tex">u_z</annotation></semantics></math> depends only on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>. The only non-zero term is therefore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>z</mi><mo>,</mo><mi>z</mi></mrow></msub><mo>=</mo><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub><mi>/</mi><mi>∂</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">u_{z,z} = \partial u_z / \partial z</annotation></semantics></math>:</p>
+<p><span id="eq-gradient"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi mathvariant="bold-italic">𝒖</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac></mstyle></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\nabla \mathbf{u} =
+\begin{bmatrix}
+0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; \dfrac{\partial u_z}{\partial z}
+\end{bmatrix}
+ \qquad(12)</annotation></semantics></math></span></p>
+</section>
+<section id="step-4-compute-the-strain-tensor" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-compute-the-strain-tensor">Step 4: Compute the strain tensor</h3>
+<p>The gradient in <a href="#eq-gradient" class="quarto-xref">Equation&nbsp;12</a> is diagonal, so it is equal to its transpose. Substituting it into <a href="#eq-strain-definition" class="quarto-xref">Equation&nbsp;10</a> gives</p>
+<p><span id="eq-strain"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝜺</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mn>33</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ε</mi><mn>33</mn></msub><mo>=</mo><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>13</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\boldsymbol{\varepsilon} =
+\begin{bmatrix}
+0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; \varepsilon_{33}
+\end{bmatrix},
+\qquad
+\varepsilon_{33} = \frac{\partial u_z}{\partial z}
+ \qquad(13)</annotation></semantics></math></span></p>
+<p>This confirms the shortcut in <a href="#eq-strain-shortcut" class="quarto-xref">Equation&nbsp;9</a>. The diagonal gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝜺</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>u</mi><mrow><mi>z</mi><mo>,</mo><mi>z</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\operatorname{tr}(\boldsymbol{\varepsilon}) = u_{z,z}</annotation></semantics></math>.</p>
+</section>
+<section id="step-5-compute-the-stress-tensor" class="level3">
+<h3 class="anchored" data-anchor-id="step-5-compute-the-stress-tensor">Step 5: Compute the stress tensor</h3>
+<p>We apply Hooke’s law:</p>
+<p><span id="eq-hooke"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝝈</mi><mo>=</mo><mn>2</mn><mi>μ</mi><mi mathvariant="bold-italic">𝜺</mi><mo>+</mo><mi>λ</mi><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝜺</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi mathvariant="bold-italic">𝑰</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>14</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\boldsymbol{\sigma} = 2\mu\boldsymbol{\varepsilon} + \lambda \operatorname{tr}(\boldsymbol{\varepsilon}) \, \mathbf{I}
+ \qquad(14)</annotation></semantics></math></span></p>
+<p>Inserting <a href="#eq-strain" class="quarto-xref">Equation&nbsp;13</a> into <a href="#eq-hooke" class="quarto-xref">Equation&nbsp;14</a>, each diagonal term receives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><msub><mi>u</mi><mrow><mi>z</mi><mo>,</mo><mi>z</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\lambda u_{z,z}</annotation></semantics></math>, and the last one also receives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>μ</mi><msub><mi>u</mi><mrow><mi>z</mi><mo>,</mo><mi>z</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2\mu u_{z,z}</annotation></semantics></math>:</p>
+<p><span id="eq-stress-uz"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝝈</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>λ</mi><msub><mi>u</mi><mrow><mi>z</mi><mo>,</mo><mi>z</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>λ</mi><msub><mi>u</mi><mrow><mi>z</mi><mo>,</mo><mi>z</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>u</mi><mrow><mi>z</mi><mo>,</mo><mi>z</mi></mrow></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>15</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\boldsymbol{\sigma} =
+\begin{bmatrix}
+\lambda u_{z,z} &amp; 0 &amp; 0 \\
+0 &amp; \lambda u_{z,z} &amp; 0 \\
+0 &amp; 0 &amp; (\lambda + 2\mu) u_{z,z}
+\end{bmatrix}
+ \qquad(15)</annotation></semantics></math></span></p>
+</section>
+<section id="step-6-write-the-equilibrium-equation-question-4" class="level3">
+<h3 class="anchored" data-anchor-id="step-6-write-the-equilibrium-equation-question-4">Step 6: Write the equilibrium equation (Question 4)</h3>
+<p>Now we use the equilibrium equation to determine <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>z</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u_z(z)</annotation></semantics></math>. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒇</mi><mi>v</mi></msub><annotation encoding="application/x-tex">\mathbf{f}_v</annotation></semantics></math> the body forces, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> the density and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝜸</mi><annotation encoding="application/x-tex">\boldsymbol{\gamma}</annotation></semantics></math> the acceleration,</p>
+<p><span id="eq-equilibrium-full"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">div</mi><mo>⁡</mo></mrow><mi mathvariant="bold-italic">𝝈</mi><mo>+</mo><msub><mi mathvariant="bold-italic">𝒇</mi><mi>v</mi></msub><mo>=</mo><mi>ρ</mi><mi mathvariant="bold-italic">𝜸</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>16</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\operatorname{div} \boldsymbol{\sigma} + \mathbf{f}_v = \rho \boldsymbol{\gamma}
+ \qquad(16)</annotation></semantics></math></span></p>
+<p>Acceleration and body forces are neglected, so</p>
+<p><span id="eq-equilibrium"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">div</mi><mo>⁡</mo></mrow><mi mathvariant="bold-italic">𝝈</mi><mo>=</mo><mn mathvariant="bold">𝟎</mn><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>17</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\operatorname{div} \boldsymbol{\sigma} = \mathbf{0}
+ \qquad(17)</annotation></semantics></math></span></p>
+<p>In cylindrical coordinates, the divergence is</p>
+<p><span id="eq-divergence"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">div</mi><mo>⁡</mo></mrow><mi mathvariant="bold-italic">𝝈</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>σ</mi><mrow><mi>r</mi><mi>r</mi><mo>,</mo><mi>r</mi></mrow></msub><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><msub><mi>σ</mi><mrow><mi>r</mi><mi>θ</mi><mo>,</mo><mi>θ</mi></mrow></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>r</mi><mi>z</mi><mo>,</mo><mi>z</mi></mrow></msub><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><msub><mi>σ</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mrow><mi>θ</mi><mi>θ</mi></mrow></msub></mrow><mi>r</mi></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>σ</mi><mrow><mi>r</mi><mi>θ</mi><mo>,</mo><mi>r</mi></mrow></msub><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><msub><mi>σ</mi><mrow><mi>θ</mi><mi>θ</mi><mo>,</mo><mi>θ</mi></mrow></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>θ</mi><mi>z</mi><mo>,</mo><mi>z</mi></mrow></msub><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><msub><mi>σ</mi><mrow><mi>r</mi><mi>θ</mi></mrow></msub></mrow><mi>r</mi></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>σ</mi><mrow><mi>r</mi><mi>z</mi><mo>,</mo><mi>r</mi></mrow></msub><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><msub><mi>σ</mi><mrow><mi>θ</mi><mi>z</mi><mo>,</mo><mi>θ</mi></mrow></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>z</mi><mi>z</mi><mo>,</mo><mi>z</mi></mrow></msub><mo>+</mo><mstyle displaystyle="true"><mfrac><msub><mi>σ</mi><mrow><mi>r</mi><mi>z</mi></mrow></msub><mi>r</mi></mfrac></mstyle></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>18</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\operatorname{div} \boldsymbol{\sigma} =
+\begin{bmatrix}
+\sigma_{rr,r} + \dfrac{1}{r}\sigma_{r\theta,\theta} + \sigma_{rz,z} + \dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} \\[8pt]
+\sigma_{r\theta,r} + \dfrac{1}{r}\sigma_{\theta\theta,\theta} + \sigma_{\theta z,z} + \dfrac{2\sigma_{r\theta}}{r} \\[8pt]
+\sigma_{rz,r} + \dfrac{1}{r}\sigma_{\theta z,\theta} + \sigma_{zz,z} + \dfrac{\sigma_{rz}}{r}
+\end{bmatrix}
+ \qquad(18)</annotation></semantics></math></span></p>
+</section>
+<section id="step-7-apply-the-equilibrium-equation" class="level3">
+<h3 class="anchored" data-anchor-id="step-7-apply-the-equilibrium-equation">Step 7: Apply the equilibrium equation</h3>
+<p>As a reminder, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo>=</mo><mi mathvariant="bold-italic">𝒖</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{u} = \mathbf{u}(z)</annotation></semantics></math>, so the stresses in <a href="#eq-stress-uz" class="quarto-xref">Equation&nbsp;15</a> depend only on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, the shear stresses are zero, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub><mo>=</mo><msub><mi>σ</mi><mrow><mi>θ</mi><mi>θ</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma_{rr} = \sigma_{\theta\theta}</annotation></semantics></math>. Therefore <a href="#eq-divergence" class="quarto-xref">Equation&nbsp;18</a> and <a href="#eq-equilibrium" class="quarto-xref">Equation&nbsp;17</a> give</p>
+<p><span id="eq-divergence-applied"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">div</mi><mo>⁡</mo></mrow><mi mathvariant="bold-italic">𝝈</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><mspace width="0.167em"></mspace><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><msub><mi>σ</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub></mrow><mi>r</mi></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><mspace width="0.167em"></mspace><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><mspace width="0.167em"></mspace><mn>0</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mi>∂</mi><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn mathvariant="bold">𝟎</mn><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>19</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\operatorname{div} \boldsymbol{\sigma} =
+\begin{bmatrix}
+0 + \dfrac{1}{r}\,0 + 0 + \dfrac{\sigma_{rr} - \sigma_{rr}}{r} \\[8pt]
+0 + \dfrac{1}{r}\,0 + 0 + 0 \\[8pt]
+0 + \dfrac{1}{r}\,0 + \dfrac{\partial}{\partial z}\left[(\lambda + 2\mu)\dfrac{\partial u_z}{\partial z}\right] + 0
+\end{bmatrix}
+= \mathbf{0}
+ \qquad(19)</annotation></semantics></math></span></p>
+<p>The first two rows are zero. In the third row, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow><annotation encoding="application/x-tex">\lambda + 2\mu</annotation></semantics></math> is a non-zero constant, so</p>
+<p><span id="eq-second-derivative"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>∂</mi><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>20</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\frac{\partial}{\partial z}\left(\frac{\partial u_z}{\partial z}\right) = 0
+ \qquad(20)</annotation></semantics></math></span></p>
+<p>Integrating <a href="#eq-second-derivative" class="quarto-xref">Equation&nbsp;20</a> twice gives</p>
+<p><span id="eq-uz-general"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>z</mi></msub><mo>=</mo><mi>a</mi><mi>z</mi><mo>+</mo><mi>b</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>21</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+u_z = az + b
+ \qquad(21)</annotation></semantics></math></span></p>
+<p>We have to identify <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>z</mi><mo>,</mo><mi>z</mi></mrow></msub><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">u_{z,z} = a</annotation></semantics></math>, <a href="#eq-stress-uz" class="quarto-xref">Equation&nbsp;15</a> becomes</p>
+<p><span id="eq-stress-a"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝝈</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>λ</mi><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>λ</mi><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mi>a</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>22</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\boldsymbol{\sigma} =
+\begin{bmatrix}
+\lambda a &amp; 0 &amp; 0 \\
+0 &amp; \lambda a &amp; 0 \\
+0 &amp; 0 &amp; (\lambda + 2\mu) a
+\end{bmatrix}
+ \qquad(22)</annotation></semantics></math></span></p>
+</section>
+<section id="step-8-identify-a-and-b" class="level3">
+<h3 class="anchored" data-anchor-id="step-8-identify-a-and-b">Step 8: Identify <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></h3>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z = 0</annotation></semantics></math>, <a href="#eq-bc-base" class="quarto-xref">Equation&nbsp;2</a> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo>=</mo><mn mathvariant="bold">𝟎</mn></mrow><annotation encoding="application/x-tex">\mathbf{u} = \mathbf{0}</annotation></semantics></math>, so</p>
+<p><span id="eq-b"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>23</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+b = 0
+ \qquad(23)</annotation></semantics></math></span></p>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">z = h</annotation></semantics></math>, <a href="#eq-stress-vector" class="quarto-xref">Equation&nbsp;1</a> and <a href="#eq-bc-top" class="quarto-xref">Equation&nbsp;3</a> give</p>
+<p><span id="eq-sigma33"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝝈</mi><mo>⋅</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><mo>=</mo><mi>−</mi><mi>P</mi><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msub><mi>σ</mi><mn>33</mn></msub><mo>=</mo><mi>−</mi><mi>P</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>24</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\boldsymbol{\sigma} \cdot \mathbf{e}_z = -P \, \mathbf{e}_z
+\quad \Rightarrow \quad
+\sigma_{33} = -P
+ \qquad(24)</annotation></semantics></math></span></p>
+<p>Comparing <a href="#eq-sigma33" class="quarto-xref">Equation&nbsp;24</a> with the last term of <a href="#eq-stress-a" class="quarto-xref">Equation&nbsp;22</a> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mi>a</mi><mo>=</mo><mi>−</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">(\lambda + 2\mu)a = -P</annotation></semantics></math>, so</p>
+<p><span id="eq-a"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><mfrac><mi>P</mi><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>25</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+a = -\frac{P}{\lambda + 2\mu}
+ \qquad(25)</annotation></semantics></math></span></p>
+</section>
+<section id="step-9-express-the-stress-tensor-as-a-function-of-p" class="level3">
+<h3 class="anchored" data-anchor-id="step-9-express-the-stress-tensor-as-a-function-of-p">Step 9: Express the stress tensor as a function of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></h3>
+<p>Inserting <a href="#eq-a" class="quarto-xref">Equation&nbsp;25</a> into <a href="#eq-stress-a" class="quarto-xref">Equation&nbsp;22</a> gives</p>
+<p><span id="eq-stress-p"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝝈</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mstyle displaystyle="true"><mfrac><mrow><mi>λ</mi><mi>P</mi></mrow><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mstyle displaystyle="true"><mfrac><mrow><mi>λ</mi><mi>P</mi></mrow><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mi>P</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\boldsymbol{\sigma} =
+\begin{bmatrix}
+-\dfrac{\lambda P}{\lambda + 2\mu} &amp; 0 &amp; 0 \\[8pt]
+0 &amp; -\dfrac{\lambda P}{\lambda + 2\mu} &amp; 0 \\[8pt]
+0 &amp; 0 &amp; -P
+\end{bmatrix}
+ \qquad(26)</annotation></semantics></math></span></p>
+<p>We can check that this stress satisfies the lateral conditions: its shear terms are zero, so <a href="#eq-bc-friction-theta" class="quarto-xref">Equation&nbsp;5</a> and <a href="#eq-bc-friction-z" class="quarto-xref">Equation&nbsp;6</a> hold.</p>
+</section>
+<section id="step-10-deduce-the-displacement-field-question-5" class="level3">
+<h3 class="anchored" data-anchor-id="step-10-deduce-the-displacement-field-question-5">Step 10: Deduce the displacement field (Question 5)</h3>
+<p>We can easily identify <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒖</mi><annotation encoding="application/x-tex">\mathbf{u}</annotation></semantics></math>. Inserting <a href="#eq-a" class="quarto-xref">Equation&nbsp;25</a> and <a href="#eq-b" class="quarto-xref">Equation&nbsp;23</a> into <a href="#eq-uz-general" class="quarto-xref">Equation&nbsp;21</a> gives</p>
+<p><span id="eq-displacement-final"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mstyle displaystyle="true"><mfrac><mi>P</mi><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac></mstyle><mi>z</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi mathvariant="bold-italic">𝒖</mi><mo>=</mo><mi>−</mi><mfrac><mi>P</mi><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac><mspace width="0.167em"></mspace><mi>z</mi><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>27</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\mathbf{u} =
+\begin{bmatrix}
+0 \\ 0 \\ -\dfrac{P}{\lambda + 2\mu} z
+\end{bmatrix}
+\quad \Rightarrow \quad
+\mathbf{u} = -\frac{P}{\lambda + 2\mu} \, z \, \mathbf{e}_z
+ \qquad(27)</annotation></semantics></math></span></p>
+<p>The strain tensor is</p>
+<p><span id="eq-strain-a"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝜺</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>28</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\boldsymbol{\varepsilon} =
+\begin{bmatrix}
+0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; a
+\end{bmatrix}
+ \qquad(28)</annotation></semantics></math></span></p>
+</section>
+<section id="step-11-find-the-pressure-q-on-the-lateral-wall-question-6" class="level3">
+<h3 class="anchored" data-anchor-id="step-11-find-the-pressure-q-on-the-lateral-wall-question-6">Step 11: Find the pressure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> on the lateral wall (Question 6)</h3>
+<p>So we have a reaction force coming from the lateral surface. Taking the normal part of the stress vector on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">r = R</annotation></semantics></math>, with <a href="#eq-stress-p" class="quarto-xref">Equation&nbsp;26</a>,</p>
+<p><span id="eq-t-lateral"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi mathvariant="bold-italic">𝑻</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo>=</mo><msub><mi>σ</mi><mn>11</mn></msub><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo>=</mo><mi>−</mi><mfrac><mrow><mi>λ</mi><mi>P</mi></mrow><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo>=</mo><mi>−</mi><mi>q</mi><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>29</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\left(\mathbf{T}(\mathbf{e}_r) \cdot \mathbf{e}_r\right) \mathbf{e}_r
+= \sigma_{11} \, \mathbf{e}_r
+= -\frac{\lambda P}{\lambda + 2\mu} \, \mathbf{e}_r
+= -q \, \mathbf{e}_r
+ \qquad(29)</annotation></semantics></math></span></p>
+<p>Therefore</p>
+<p><span id="eq-q"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mfrac><mrow><mi>λ</mi><mi>P</mi></mrow><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+q = \frac{\lambda P}{\lambda + 2\mu}
+ \qquad(30)</annotation></semantics></math></span></p>
+<p><a href="#eq-t-lateral" class="quarto-xref">Equation&nbsp;29</a> is the force exerted by the wall on the specimen, directed inward. By action and reaction, the specimen pushes on the wall with the opposite force <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>q</mi><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">+q \, \mathbf{e}_r</annotation></semantics></math>, which is a pressure. It does not depend on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, so it is the same at every point of the lateral surface.</p>
+</section>
+<section id="step-12-simplify-for-a-quasi-incompressible-material-question-7" class="level3">
+<h3 class="anchored" data-anchor-id="step-12-simplify-for-a-quasi-incompressible-material-question-7">Step 12: Simplify for a quasi-incompressible material (Question 7)</h3>
+<p>To identify <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>, we can use Hooke’s law. Taking the trace of <a href="#eq-hooke" class="quarto-xref">Equation&nbsp;14</a> gives</p>
+<p><span id="eq-trace"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝝈</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>μ</mi><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝜺</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>3</mn><mi>λ</mi><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝜺</mi><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>31</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\operatorname{tr}(\boldsymbol{\sigma}) = 2\mu \operatorname{tr}(\boldsymbol{\varepsilon}) + 3\lambda \operatorname{tr}(\boldsymbol{\varepsilon})
+ \qquad(31)</annotation></semantics></math></span></p>
+<p>which gives</p>
+<p><span id="eq-k-definition"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝝈</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝜺</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mn>2</mn><mi>μ</mi><mo>+</mo><mn>3</mn><mi>λ</mi><mo>=</mo><mn>3</mn><mi>K</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>K</mi><mo>=</mo><mi>λ</mi><mo>+</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>μ</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>32</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\frac{\operatorname{tr}(\boldsymbol{\sigma})}{\operatorname{tr}(\boldsymbol{\varepsilon})} = 2\mu + 3\lambda = 3K,
+\qquad
+K = \lambda + \frac{2}{3}\mu
+ \qquad(32)</annotation></semantics></math></span></p>
+<p>A quasi-incompressible material has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>→</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\nu \rightarrow 1/2</annotation></semantics></math>, which means <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≫</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">\lambda \gg \mu</annotation></semantics></math>. Under this condition, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi><mo>≈</mo><mi>λ</mi><mo>≈</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">\lambda + 2\mu \approx \lambda \approx K</annotation></semantics></math>, and the previous results simplify. From <a href="#eq-q" class="quarto-xref">Equation&nbsp;30</a> and <a href="#eq-stress-p" class="quarto-xref">Equation&nbsp;26</a>,</p>
+<p><span id="eq-incompressible-stress"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≈</mo><mi>P</mi><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="bold-italic">𝝈</mi><mo>≈</mo><mi>−</mi><mi>P</mi><mspace width="0.167em"></mspace><mi mathvariant="bold-italic">𝑰</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>33</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+q \approx P,
+\qquad
+\boldsymbol{\sigma} \approx -P \, \mathbf{I}
+ \qquad(33)</annotation></semantics></math></span></p>
+<p>The state of stress is nearly hydrostatic. From the trace of <a href="#eq-stress-p" class="quarto-xref">Equation&nbsp;26</a>,</p>
+<p><span id="eq-trace-sigma"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝝈</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mfrac><mrow><mn>3</mn><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac><mi>P</mi><mo>≈</mo><mi>−</mi><mn>3</mn><mi>P</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>34</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\operatorname{tr}(\boldsymbol{\sigma}) = -\frac{3\lambda + 2\mu}{\lambda + 2\mu} P \approx -3P
+ \qquad(34)</annotation></semantics></math></span></p>
+<p>and from <a href="#eq-strain-a" class="quarto-xref">Equation&nbsp;28</a> and <a href="#eq-a" class="quarto-xref">Equation&nbsp;25</a>,</p>
+<p><span id="eq-trace-epsilon"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝜺</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>ε</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><mo>=</mo><mi>−</mi><mfrac><mi>P</mi><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>35</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\operatorname{tr}(\boldsymbol{\varepsilon}) = \varepsilon_{zz} = -\frac{P}{\lambda + 2\mu}
+ \qquad(35)</annotation></semantics></math></span></p>
+<p>Inserting <a href="#eq-trace-sigma" class="quarto-xref">Equation&nbsp;34</a> and <a href="#eq-trace-epsilon" class="quarto-xref">Equation&nbsp;35</a> into <a href="#eq-k-definition" class="quarto-xref">Equation&nbsp;32</a> gives</p>
+<p><span id="eq-k-epsilon"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>−</mi><mn>3</mn><mi>P</mi></mrow><msub><mi>ε</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub></mfrac><mo>=</mo><mn>3</mn><mi>K</mi><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>K</mi><mo>≈</mo><mi>−</mi><mfrac><mi>P</mi><msub><mi>ε</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub></mfrac><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>36</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\frac{-3P}{\varepsilon_{zz}} = 3K
+\quad \Rightarrow \quad
+K \approx -\frac{P}{\varepsilon_{zz}}
+ \qquad(36)</annotation></semantics></math></span></p>
+</section>
+<section id="step-13-propose-an-experimental-strategy-to-identify-k" class="level3">
+<h3 class="anchored" data-anchor-id="step-13-propose-an-experimental-strategy-to-identify-k">Step 13: Propose an experimental strategy to identify <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></h3>
+<p>We place the specimen in the rigid cavity and compress it with a press. Both quantities in <a href="#eq-k-epsilon" class="quarto-xref">Equation&nbsp;36</a> can then be obtained from measurements.</p>
+<p>So here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> can be calculated via the measured force <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> and the section <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">S = \pi R^2</annotation></semantics></math>:</p>
+<p><span id="eq-p-force"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mi>F</mi><mi>S</mi></mfrac><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>37</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+P = \frac{F}{S}
+ \qquad(37)</annotation></semantics></math></span></p>
+<p>Epsilon can be calculated from the change in height, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>0</mn></msub><annotation encoding="application/x-tex">h_0</annotation></semantics></math> is the initial height and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><msub><mi>h</mi><mn>0</mn></msub><mo>−</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">\Delta h = h_0 - h</annotation></semantics></math> is the shortening. Under HPP, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>0</mn></msub><mo>≈</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">h_0 \approx h</annotation></semantics></math>, so its magnitude is</p>
+<p><span id="eq-epsilon-measure"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>ε</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mfrac><mrow><msub><mi>h</mi><mn>0</mn></msub><mo>−</mo><mi>h</mi></mrow><mi>h</mi></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi></mrow><mi>h</mi></mfrac><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>38</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+|\varepsilon_{zz}| = \frac{h_0 - h}{h} = \frac{\Delta h}{h}
+ \qquad(38)</annotation></semantics></math></span></p>
+<p>The specimen shortens, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><mo>=</mo><mi>−</mi><mi mathvariant="normal">Δ</mi><mi>h</mi><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\varepsilon_{zz} = -\Delta h / h</annotation></semantics></math>. Inserting <a href="#eq-p-force" class="quarto-xref">Equation&nbsp;37</a> and <a href="#eq-epsilon-measure" class="quarto-xref">Equation&nbsp;38</a> into <a href="#eq-k-epsilon" class="quarto-xref">Equation&nbsp;36</a> gives</p>
+<p><span id="eq-k-experiment"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>≈</mo><mfrac><mrow><mi>F</mi><mi>/</mi><mi>S</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mi>/</mi><mi>h</mi></mrow></mfrac><mo>=</mo><mfrac><mi>F</mi><mi>S</mi></mfrac><mspace width="0.167em"></mspace><mfrac><mi>h</mi><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi></mrow></mfrac><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>39</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+K \approx \frac{F/S}{\Delta h / h} = \frac{F}{S}\,\frac{h}{\Delta h}
+ \qquad(39)</annotation></semantics></math></span></p>
+<p>We can compute this experimentally by measuring <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\Delta h</annotation></semantics></math>.</p>
+</section>
+<section id="step-14-interpret-the-result" class="level3">
+<h3 class="anchored" data-anchor-id="step-14-interpret-the-result">Step 14: Interpret the result</h3>
+<ul>
+<li>The material wants to expand sideways, but the wall prevents it. This is why a lateral pressure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> appears even though the load is vertical.</li>
+<li>When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≫</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">\lambda \gg \mu</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> approaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>: the specimen behaves almost like a fluid under pressure.</li>
+<li>The strain has only one component, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝜺</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>ε</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\operatorname{tr}(\boldsymbol{\varepsilon}) = \varepsilon_{zz}</annotation></semantics></math>. Here, the measured shortening is directly the volume change, which is why this test can identify <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>.</li>
+</ul>
+</section>
+</section>
+<section id="final-results" class="level2">
+<h2 class="anchored" data-anchor-id="final-results">Final results</h2>
+<p>The displacement field and the strain tensor are</p>
+<p><span id="eq-result-u"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo>=</mo><mi>−</mi><mfrac><mi>P</mi><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac><mspace width="0.167em"></mspace><mi>z</mi><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="bold-italic">𝜺</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mstyle displaystyle="true"><mfrac><mi>P</mi><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac></mstyle></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>40</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\mathbf{u} = -\frac{P}{\lambda + 2\mu} \, z \, \mathbf{e}_z,
+\qquad
+\boldsymbol{\varepsilon} =
+\begin{bmatrix}
+0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; -\dfrac{P}{\lambda + 2\mu}
+\end{bmatrix}
+ \qquad(40)</annotation></semantics></math></span></p>
+<p>The stress tensor is</p>
+<p><span id="eq-result-stress"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝝈</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mstyle displaystyle="true"><mfrac><mrow><mi>λ</mi><mi>P</mi></mrow><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mstyle displaystyle="true"><mfrac><mrow><mi>λ</mi><mi>P</mi></mrow><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mi>P</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>41</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\boldsymbol{\sigma} =
+\begin{bmatrix}
+-\dfrac{\lambda P}{\lambda + 2\mu} &amp; 0 &amp; 0 \\[8pt]
+0 &amp; -\dfrac{\lambda P}{\lambda + 2\mu} &amp; 0 \\[8pt]
+0 &amp; 0 &amp; -P
+\end{bmatrix}
+ \qquad(41)</annotation></semantics></math></span></p>
+<p>The pressure on the lateral wall is</p>
+<p><span id="eq-result-q"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mfrac><mrow><mi>λ</mi><mi>P</mi></mrow><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi></mrow></mfrac><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>42</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+q = \frac{\lambda P}{\lambda + 2\mu}
+ \qquad(42)</annotation></semantics></math></span></p>
+<p>For a quasi-incompressible material, the bulk modulus can be identified from</p>
+<p><span id="eq-result-k"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>≈</mo><mi>−</mi><mfrac><mi>P</mi><msub><mi>ε</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mi>F</mi><mi>S</mi></mfrac><mspace width="0.167em"></mspace><mfrac><mi>h</mi><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi></mrow></mfrac><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>43</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+K \approx -\frac{P}{\varepsilon_{zz}} = \frac{F}{S}\,\frac{h}{\Delta h}
+ \qquad(43)</annotation></semantics></math></span></p>
+</section>
+<section id="numerical-results" class="level2">
+<h2 class="anchored" data-anchor-id="numerical-results">Numerical results</h2>
+<p><em>This section answers Question 8.</em></p>
+<p><strong>Input data:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">R = 2</annotation></semantics></math> cm, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">h = 5</annotation></semantics></math> cm, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">E = 20</annotation></semantics></math> MPa, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>0.49</mn></mrow><annotation encoding="application/x-tex">\nu = 0.49</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">P = 50</annotation></semantics></math> MPa.</p>
+<p><strong>Step 1: Lamé coefficients</strong></p>
+<p><span id="eq-num-mu"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mfrac><mi>E</mi><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>ν</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>20</mn><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1.49</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>≈</mo><mn>6.71</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> MPa</mtext></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>44</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\mu = \frac{E}{2(1+\nu)} = \frac{20}{2(1.49)} \approx 6.71 \text{ MPa}
+ \qquad(44)</annotation></semantics></math></span></p>
+<p><span id="eq-num-lambda"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac><mrow><mi>E</mi><mi>ν</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>ν</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>ν</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>20</mn><mo>×</mo><mn>0.49</mn></mrow><mrow><mn>1.49</mn><mo>×</mo><mn>0.02</mn></mrow></mfrac><mo>≈</mo><mn>328.86</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> MPa</mtext></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>45</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\lambda = \frac{E\nu}{(1+\nu)(1-2\nu)} = \frac{20 \times 0.49}{1.49 \times 0.02} \approx 328.86 \text{ MPa}
+ \qquad(45)</annotation></semantics></math></span></p>
+<p><span id="eq-num-m"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mi>μ</mi><mo>≈</mo><mn>342.28</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> MPa</mtext></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>46</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\lambda + 2\mu \approx 342.28 \text{ MPa}
+ \qquad(46)</annotation></semantics></math></span></p>
+<p><strong>Step 2: Displacement field</strong>, from <a href="#eq-a" class="quarto-xref">Equation&nbsp;25</a> and <a href="#eq-displacement-final" class="quarto-xref">Equation&nbsp;27</a></p>
+<p><span id="eq-num-u"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><mfrac><mn>50</mn><mn>342.28</mn></mfrac><mo>≈</mo><mi>−</mi><mn>0.146</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi mathvariant="bold-italic">𝒖</mi><mo>≈</mo><mi>−</mi><mn>0.146</mn><mspace width="0.167em"></mspace><mi>z</mi><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>47</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+a = -\frac{50}{342.28} \approx -0.146
+\quad \Rightarrow \quad
+\mathbf{u} \approx -0.146 \, z \, \mathbf{e}_z
+ \qquad(47)</annotation></semantics></math></span></p>
+<p><strong>Step 3: Shortening of the specimen</strong>, taking the magnitude of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>z</mi></msub><annotation encoding="application/x-tex">u_z</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">z = h</annotation></semantics></math></p>
+<p><span id="eq-num-dh"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><mn>0.146</mn><mo>×</mo><mn>5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cm</mtext></mrow><mo>≈</mo><mn>0.73</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cm</mtext></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>48</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\Delta h = 0.146 \times 5 \text{ cm} \approx 0.73 \text{ cm}
+ \qquad(48)</annotation></semantics></math></span></p>
+<p><strong>Step 4: Stress state</strong>, from <a href="#eq-stress-p" class="quarto-xref">Equation&nbsp;26</a></p>
+<p><span id="eq-num-srr"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub><mo>=</mo><msub><mi>σ</mi><mrow><mi>θ</mi><mi>θ</mi></mrow></msub><mo>=</mo><mi>−</mi><mfrac><mrow><mn>328.86</mn><mo>×</mo><mn>50</mn></mrow><mn>342.28</mn></mfrac><mo>≈</mo><mi>−</mi><mn>48</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> MPa</mtext></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>49</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\sigma_{rr} = \sigma_{\theta\theta} = -\frac{328.86 \times 50}{342.28} \approx -48 \text{ MPa}
+ \qquad(49)</annotation></semantics></math></span></p>
+<p><span id="eq-num-szz"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><mo>=</mo><mi>−</mi><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> MPa</mtext></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>50</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\sigma_{zz} = -50 \text{ MPa}
+ \qquad(50)</annotation></semantics></math></span></p>
+<p><strong>Step 5: Pressure on the wall</strong>, from <a href="#eq-q" class="quarto-xref">Equation&nbsp;30</a></p>
+<p><span id="eq-num-q"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≈</mo><mn>48</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> MPa</mtext></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>51</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+q \approx 48 \text{ MPa}
+ \qquad(51)</annotation></semantics></math></span></p>
+<p><strong>Step 6: Check of the approximation for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></strong>, comparing <a href="#eq-k-definition" class="quarto-xref">Equation&nbsp;32</a> with <a href="#eq-k-epsilon" class="quarto-xref">Equation&nbsp;36</a></p>
+<p><span id="eq-num-k"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>328.86</mn><mo>+</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mn>6.71</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>333.33</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> MPa</mtext></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo>−</mo><mfrac><mi>P</mi><msub><mi>ε</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub></mfrac><mo>≈</mo><mn>342.28</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> MPa</mtext></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>52</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+K = 328.86 + \frac{2}{3}(6.71) \approx 333.33 \text{ MPa},
+\qquad
+-\frac{P}{\varepsilon_{zz}} \approx 342.28 \text{ MPa}
+ \qquad(52)</annotation></semantics></math></span></p>
+<p>The two values differ by about 2.7%, so the approximation is reasonable for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>0.49</mn></mrow><annotation encoding="application/x-tex">\nu = 0.49</annotation></semantics></math>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The strain here is about 14.6%, which is large for the small perturbations hypothesis (HPP). The numerical results are therefore an estimate from the linear theory.</p>
+</div>
+</div>
+<div id="tbl-numerical" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-numerical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Summary of the numerical results
+</figcaption>
+<div aria-describedby="tbl-numerical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 27%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Quantity</th>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shear modulus</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math></td>
+<td style="text-align: right;">6.71 MPa</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">First Lamé coefficient</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></td>
+<td style="text-align: right;">328.86 MPa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bulk modulus</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td style="text-align: right;">333.33 MPa</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Displacement field</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒖</mi><annotation encoding="application/x-tex">\mathbf{u}</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.146</mn><mspace width="0.167em"></mspace><mi>z</mi><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">-0.146 \, z \, \mathbf{e}_z</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Shortening</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\Delta h</annotation></semantics></math></td>
+<td style="text-align: right;">0.73 cm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Radial and hoop stress</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{rr}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi>θ</mi><mi>θ</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{\theta\theta}</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>48</mn></mrow><annotation encoding="application/x-tex">-48</annotation></semantics></math> MPa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Axial stress</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{zz}</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>50</mn></mrow><annotation encoding="application/x-tex">-50</annotation></semantics></math> MPa</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pressure on the wall</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math></td>
+<td style="text-align: right;">48 MPa</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="used-mathematical-operators" class="level2">
+<h2 class="anchored" data-anchor-id="used-mathematical-operators">Used mathematical operators</h2>
+<p>These are the operators used on this page, written in full in the cylindrical coordinates of the <a href="#coordinate-system">coordinate system</a>. The basis vectors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><annotation encoding="application/x-tex">\mathbf{e}_r</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒆</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">\mathbf{e}_\theta</annotation></semantics></math> turn with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>, so the operators contain extra terms in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">1/r</annotation></semantics></math> that do not exist in Cartesian coordinates.</p>
+<p><strong>Gradient of a vector field.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi mathvariant="bold-italic">𝒖</mi></mrow><annotation encoding="application/x-tex">\nabla \mathbf{u}</annotation></semantics></math> is a second-order tensor. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo>=</mo><msub><mi>u</mi><mi>r</mi></msub><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo>+</mo><msub><mi>u</mi><mi>θ</mi></msub><msub><mi mathvariant="bold-italic">𝒆</mi><mi>θ</mi></msub><mo>+</mo><msub><mi>u</mi><mi>z</mi></msub><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{u} = u_r \mathbf{e}_r + u_\theta \mathbf{e}_\theta + u_z \mathbf{e}_z</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi mathvariant="bold-italic">𝒖</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>r</mi></msub></mrow><mrow><mi>∂</mi><mi>r</mi></mrow></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>r</mi></msub></mrow><mrow><mi>∂</mi><mi>θ</mi></mrow></mfrac></mstyle><mo>−</mo><msub><mi>u</mi><mi>θ</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>r</mi></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>θ</mi></msub></mrow><mrow><mi>∂</mi><mi>r</mi></mrow></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>θ</mi></msub></mrow><mrow><mi>∂</mi><mi>θ</mi></mrow></mfrac></mstyle><mo>+</mo><msub><mi>u</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>θ</mi></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub></mrow><mrow><mi>∂</mi><mi>r</mi></mrow></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub></mrow><mrow><mi>∂</mi><mi>θ</mi></mrow></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac></mstyle></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+\nabla \mathbf{u} =
+\begin{bmatrix}
+\dfrac{\partial u_r}{\partial r} &amp; \dfrac{1}{r}\left(\dfrac{\partial u_r}{\partial \theta} - u_\theta\right) &amp; \dfrac{\partial u_r}{\partial z} \\[12pt]
+\dfrac{\partial u_\theta}{\partial r} &amp; \dfrac{1}{r}\left(\dfrac{\partial u_\theta}{\partial \theta} + u_r\right) &amp; \dfrac{\partial u_\theta}{\partial z} \\[12pt]
+\dfrac{\partial u_z}{\partial r} &amp; \dfrac{1}{r}\dfrac{\partial u_z}{\partial \theta} &amp; \dfrac{\partial u_z}{\partial z}
+\end{bmatrix}
+</annotation></semantics></math></p>
+<p>Its transpose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><msup><mi mathvariant="bold-italic">𝒖</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\nabla \mathbf{u}^{T}</annotation></semantics></math> exchanges rows and columns. The comma notation is a shorter way to write the same derivatives: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>r</mi><mo>,</mo><mi>θ</mi></mrow></msub><mo>=</mo><mi>∂</mi><msub><mi>u</mi><mi>r</mi></msub><mi>/</mi><mi>∂</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">u_{r,\theta} = \partial u_r / \partial \theta</annotation></semantics></math>.</p>
+<p><strong>Strain tensor (HPP).</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝜺</mi><annotation encoding="application/x-tex">\boldsymbol{\varepsilon}</annotation></semantics></math> is the symmetric part of the displacement gradient, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝜺</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>∇</mi><mi mathvariant="bold-italic">𝒖</mi><mo>+</mo><mi>∇</mi><msup><mi mathvariant="bold-italic">𝒖</mi><mi>T</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\boldsymbol{\varepsilon} = \frac{1}{2}\left(\nabla \mathbf{u} + \nabla \mathbf{u}^{T}\right)</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝜺</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mrow><mi>r</mi><mi>θ</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mrow><mi>r</mi><mi>z</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mrow><mi>r</mi><mi>θ</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mrow><mi>θ</mi><mi>θ</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mrow><mi>θ</mi><mi>z</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mrow><mi>r</mi><mi>z</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mrow><mi>θ</mi><mi>z</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+\boldsymbol{\varepsilon} =
+\begin{bmatrix}
+\varepsilon_{rr} &amp; \varepsilon_{r\theta} &amp; \varepsilon_{rz} \\
+\varepsilon_{r\theta} &amp; \varepsilon_{\theta\theta} &amp; \varepsilon_{\theta z} \\
+\varepsilon_{rz} &amp; \varepsilon_{\theta z} &amp; \varepsilon_{zz}
+\end{bmatrix}
+</annotation></semantics></math></p>
+<p>with the six components</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>ε</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>r</mi></msub></mrow><mrow><mi>∂</mi><mi>r</mi></mrow></mfrac><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>ε</mi><mrow><mi>r</mi><mi>θ</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mi>r</mi></mfrac><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>r</mi></msub></mrow><mrow><mi>∂</mi><mi>θ</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>θ</mi></msub></mrow><mrow><mi>∂</mi><mi>r</mi></mrow></mfrac><mo>−</mo><mfrac><msub><mi>u</mi><mi>θ</mi></msub><mi>r</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>ε</mi><mrow><mi>θ</mi><mi>θ</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mn>1</mn><mi>r</mi></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>θ</mi></msub></mrow><mrow><mi>∂</mi><mi>θ</mi></mrow></mfrac><mo>+</mo><msub><mi>u</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>ε</mi><mrow><mi>r</mi><mi>z</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>r</mi></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub></mrow><mrow><mi>∂</mi><mi>r</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>ε</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>ε</mi><mrow><mi>θ</mi><mi>z</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>θ</mi></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>r</mi></mfrac><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub></mrow><mrow><mi>∂</mi><mi>θ</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\varepsilon_{rr} &amp;= \frac{\partial u_r}{\partial r},
+&amp;\varepsilon_{r\theta} &amp;= \frac{1}{2}\left(\frac{1}{r}\frac{\partial u_r}{\partial \theta} + \frac{\partial u_\theta}{\partial r} - \frac{u_\theta}{r}\right), \\[6pt]
+\varepsilon_{\theta\theta} &amp;= \frac{1}{r}\left(\frac{\partial u_\theta}{\partial \theta} + u_r\right),
+&amp;\varepsilon_{rz} &amp;= \frac{1}{2}\left(\frac{\partial u_r}{\partial z} + \frac{\partial u_z}{\partial r}\right), \\[6pt]
+\varepsilon_{zz} &amp;= \frac{\partial u_z}{\partial z},
+&amp;\varepsilon_{\theta z} &amp;= \frac{1}{2}\left(\frac{\partial u_\theta}{\partial z} + \frac{1}{r}\frac{\partial u_z}{\partial \theta}\right)
+\end{aligned}
+</annotation></semantics></math></p>
+<p><strong>Trace of a second-order tensor.</strong> The trace is the sum of the diagonal terms. For the strain tensor, it is also the divergence of the displacement:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝜺</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>ε</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>θ</mi><mi>θ</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>r</mi></msub></mrow><mrow><mi>∂</mi><mi>r</mi></mrow></mfrac><mo>+</mo><mfrac><msub><mi>u</mi><mi>r</mi></msub><mi>r</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>r</mi></mfrac><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>θ</mi></msub></mrow><mrow><mi>∂</mi><mi>θ</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>∂</mi><msub><mi>u</mi><mi>z</mi></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac><mo>=</mo><mrow><mi mathvariant="normal">div</mi><mo>⁡</mo></mrow><mi mathvariant="bold-italic">𝒖</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{tr}(\boldsymbol{\varepsilon}) = \varepsilon_{rr} + \varepsilon_{\theta\theta} + \varepsilon_{zz}
+= \frac{\partial u_r}{\partial r} + \frac{u_r}{r} + \frac{1}{r}\frac{\partial u_\theta}{\partial \theta} + \frac{\partial u_z}{\partial z}
+= \operatorname{div} \mathbf{u}
+</annotation></semantics></math></p>
+<p>Under HPP, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝜺</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{tr}(\boldsymbol{\varepsilon})</annotation></semantics></math> is the relative change of volume, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>V</mi><mi>/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\Delta V / V</annotation></semantics></math>.</p>
+<p><strong>Identity tensor.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑰</mi><annotation encoding="application/x-tex">\mathbf{I}</annotation></semantics></math> has ones on the diagonal in any orthonormal basis, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝜺</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi mathvariant="bold-italic">𝑰</mi></mrow><annotation encoding="application/x-tex">\operatorname{tr}(\boldsymbol{\varepsilon}) \, \mathbf{I}</annotation></semantics></math> adds the same term to each normal component:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑰</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝑰</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">
+\mathbf{I} =
+\begin{bmatrix}
+1 &amp; 0 &amp; 0 \\
+0 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix},
+\qquad
+\operatorname{tr}(\mathbf{I}) = 3
+</annotation></semantics></math></p>
+<p><strong>Divergence of a tensor field.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">div</mi><mo>⁡</mo></mrow><mi mathvariant="bold-italic">𝝈</mi></mrow><annotation encoding="application/x-tex">\operatorname{div} \boldsymbol{\sigma}</annotation></semantics></math>, also written <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mo>⋅</mo><mi mathvariant="bold-italic">𝝈</mi></mrow><annotation encoding="application/x-tex">\nabla \cdot \boldsymbol{\sigma}</annotation></semantics></math>, is a vector:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">div</mi><mo>⁡</mo></mrow><mi mathvariant="bold-italic">𝝈</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>σ</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub></mrow><mrow><mi>∂</mi><mi>r</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>σ</mi><mrow><mi>r</mi><mi>θ</mi></mrow></msub></mrow><mrow><mi>∂</mi><mi>θ</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>σ</mi><mrow><mi>r</mi><mi>z</mi></mrow></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><msub><mi>σ</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mrow><mi>θ</mi><mi>θ</mi></mrow></msub></mrow><mi>r</mi></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>σ</mi><mrow><mi>r</mi><mi>θ</mi></mrow></msub></mrow><mrow><mi>∂</mi><mi>r</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>σ</mi><mrow><mi>θ</mi><mi>θ</mi></mrow></msub></mrow><mrow><mi>∂</mi><mi>θ</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>σ</mi><mrow><mi>θ</mi><mi>z</mi></mrow></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><msub><mi>σ</mi><mrow><mi>r</mi><mi>θ</mi></mrow></msub></mrow><mi>r</mi></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>σ</mi><mrow><mi>r</mi><mi>z</mi></mrow></msub></mrow><mrow><mi>∂</mi><mi>r</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>r</mi></mfrac></mstyle><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>σ</mi><mrow><mi>θ</mi><mi>z</mi></mrow></msub></mrow><mrow><mi>∂</mi><mi>θ</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mi>∂</mi><msub><mi>σ</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><msub><mi>σ</mi><mrow><mi>r</mi><mi>z</mi></mrow></msub><mi>r</mi></mfrac></mstyle></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+\operatorname{div} \boldsymbol{\sigma} =
+\begin{bmatrix}
+\dfrac{\partial \sigma_{rr}}{\partial r} + \dfrac{1}{r}\dfrac{\partial \sigma_{r\theta}}{\partial \theta} + \dfrac{\partial \sigma_{rz}}{\partial z} + \dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} \\[12pt]
+\dfrac{\partial \sigma_{r\theta}}{\partial r} + \dfrac{1}{r}\dfrac{\partial \sigma_{\theta\theta}}{\partial \theta} + \dfrac{\partial \sigma_{\theta z}}{\partial z} + \dfrac{2\sigma_{r\theta}}{r} \\[12pt]
+\dfrac{\partial \sigma_{rz}}{\partial r} + \dfrac{1}{r}\dfrac{\partial \sigma_{\theta z}}{\partial \theta} + \dfrac{\partial \sigma_{zz}}{\partial z} + \dfrac{\sigma_{rz}}{r}
+\end{bmatrix}
+</annotation></semantics></math></p>
+<p>The last term of each row comes from the turning basis vectors. It appears in the local equilibrium equation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">div</mi><mo>⁡</mo></mrow><mi mathvariant="bold-italic">𝝈</mi><mo>+</mo><msub><mi mathvariant="bold-italic">𝒇</mi><mi>v</mi></msub><mo>=</mo><mi>ρ</mi><mi mathvariant="bold-italic">𝜸</mi></mrow><annotation encoding="application/x-tex">\operatorname{div} \boldsymbol{\sigma} + \mathbf{f}_v = \rho \boldsymbol{\gamma}</annotation></semantics></math>, which reduces to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">div</mi><mo>⁡</mo></mrow><mi mathvariant="bold-italic">𝝈</mi><mo>=</mo><mn mathvariant="bold">𝟎</mn></mrow><annotation encoding="application/x-tex">\operatorname{div} \boldsymbol{\sigma} = \mathbf{0}</annotation></semantics></math> in static equilibrium with no body forces.</p>
+<p><strong>Stress vector.</strong> On a surface with outward unit normal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒏</mi><mo>=</mo><msub><mi>n</mi><mi>r</mi></msub><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo>+</mo><msub><mi>n</mi><mi>θ</mi></msub><msub><mi mathvariant="bold-italic">𝒆</mi><mi>θ</mi></msub><mo>+</mo><msub><mi>n</mi><mi>z</mi></msub><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{n} = n_r \mathbf{e}_r + n_\theta \mathbf{e}_\theta + n_z \mathbf{e}_z</annotation></semantics></math>, the stress vector is the product of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝝈</mi><annotation encoding="application/x-tex">\boldsymbol{\sigma}</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒏</mi><annotation encoding="application/x-tex">\mathbf{n}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑻</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒏</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="bold-italic">𝝈</mi><mo>⋅</mo><mi mathvariant="bold-italic">𝒏</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>σ</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub><msub><mi>n</mi><mi>r</mi></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>r</mi><mi>θ</mi></mrow></msub><msub><mi>n</mi><mi>θ</mi></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>r</mi><mi>z</mi></mrow></msub><msub><mi>n</mi><mi>z</mi></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>σ</mi><mrow><mi>r</mi><mi>θ</mi></mrow></msub><msub><mi>n</mi><mi>r</mi></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>θ</mi><mi>θ</mi></mrow></msub><msub><mi>n</mi><mi>θ</mi></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>θ</mi><mi>z</mi></mrow></msub><msub><mi>n</mi><mi>z</mi></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>σ</mi><mrow><mi>r</mi><mi>z</mi></mrow></msub><msub><mi>n</mi><mi>r</mi></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>θ</mi><mi>z</mi></mrow></msub><msub><mi>n</mi><mi>θ</mi></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><msub><mi>n</mi><mi>z</mi></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+\mathbf{T}(\mathbf{n}) = \boldsymbol{\sigma} \cdot \mathbf{n} =
+\begin{bmatrix}
+\sigma_{rr} n_r + \sigma_{r\theta} n_\theta + \sigma_{rz} n_z \\
+\sigma_{r\theta} n_r + \sigma_{\theta\theta} n_\theta + \sigma_{\theta z} n_z \\
+\sigma_{rz} n_r + \sigma_{\theta z} n_\theta + \sigma_{zz} n_z
+\end{bmatrix}
+</annotation></semantics></math></p>
+<p>For instance, on the lateral surface <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒏</mi><mo>=</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{n} = \mathbf{e}_r</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑻</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{T}(\mathbf{e}_r)</annotation></semantics></math> is the first column of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝝈</mi><annotation encoding="application/x-tex">\boldsymbol{\sigma}</annotation></semantics></math>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub><msub><mi mathvariant="bold-italic">𝒆</mi><mi>r</mi></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>r</mi><mi>θ</mi></mrow></msub><msub><mi mathvariant="bold-italic">𝒆</mi><mi>θ</mi></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi>r</mi><mi>z</mi></mrow></msub><msub><mi mathvariant="bold-italic">𝒆</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_{rr} \mathbf{e}_r + \sigma_{r\theta} \mathbf{e}_\theta + \sigma_{rz} \mathbf{e}_z</annotation></semantics></math>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/03-traction-cube.html" class="pagination-link" aria-label="Traction on a cube">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Traction on a cube</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../../teaching/courses/elasticite-lineaire/worked-examples/05-thermoelasticite.html" class="pagination-link" aria-label="Thermoelasticity of a confined cylinder">
+        <span class="nav-page-text">Thermoelasticity of a confined cylinder</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Baris Telmen · UFR de Mécanique, ENSTA · Institut Polytechnique de Paris</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../../../legal/privacy.html">
+<p>Privacy</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../../../legal/accessibility.html">
+<p>Accessibility</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

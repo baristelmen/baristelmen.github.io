@@ -1,0 +1,50 @@
+[
+  {
+    "listing": "/supervision/index.html",
+    "items": []
+  },
+  {
+    "listing": "/teaching/courses/elasticite-lineaire/worked-examples/index.html",
+    "items": [
+      "/teaching/courses/elasticite-lineaire/worked-examples/01-square-shear.html",
+      "/teaching/courses/elasticite-lineaire/worked-examples/02-isotropic-traction.html",
+      "/teaching/courses/elasticite-lineaire/worked-examples/03-traction-cube.html",
+      "/teaching/courses/elasticite-lineaire/worked-examples/04-compression-oedometrique.html",
+      "/teaching/courses/elasticite-lineaire/worked-examples/05-thermoelasticite.html",
+      "/teaching/courses/elasticite-lineaire/worked-examples/06-torsion.html",
+      "/teaching/courses/elasticite-lineaire/worked-examples/07-pressure-vessel.html",
+      "/teaching/courses/elasticite-lineaire/worked-examples/08-heavy-block.html",
+      "/teaching/courses/elasticite-lineaire/worked-examples/09-quenched-sphere.html",
+      "/teaching/courses/elasticite-lineaire/worked-examples/10-dam.html",
+      "/teaching/courses/elasticite-lineaire/worked-examples/11-sandwich-beam.html",
+      "/teaching/courses/elasticite-lineaire/worked-examples/12-apparent-stiffness.html",
+      "/teaching/courses/elasticite-lineaire/worked-examples/13-torsion-bounds.html"
+    ]
+  },
+  {
+    "listing": "/teaching/courses/elasticite-lineaire/other-examples/index.html",
+    "items": []
+  },
+  {
+    "listing": "/teaching/courses/comportement-non-lineaire/worked-examples/index.html",
+    "items": []
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/teaching/courses/elasticite-lineaire/index.html",
+      "/teaching/courses/comportement-non-lineaire/index.html"
+    ]
+  },
+  {
+    "listing": "/teaching/courses/comportement-non-lineaire/other-examples/index.html",
+    "items": []
+  },
+  {
+    "listing": "/teaching/index.html",
+    "items": [
+      "/teaching/courses/elasticite-lineaire/index.html",
+      "/teaching/courses/comportement-non-lineaire/index.html"
+    ]
+  }
+]

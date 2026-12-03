@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="258.336pt" height="258.336pt" viewBox="0 0 258.336 258.336" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-23T16:23:22.579245</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 258.336 
+L 258.336 258.336 
+L 258.336 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.2 251.136 
+L 251.136 251.136 
+L 251.136 7.2 
+L 7.2 7.2 
+z
+" clip-path="url(#p9aa23971b0)" style="fill: #dbe9f7; stroke: #dbe9f7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 129.168 205.398 
+C 149.384432 205.398 168.775574 197.365926 183.07075 183.07075 
+C 197.365926 168.775574 205.398 149.384432 205.398 129.168 
+C 205.398 108.951568 197.365926 89.560426 183.07075 75.26525 
+C 168.775574 60.970074 149.384432 52.938 129.168 52.938 
+C 108.951568 52.938 89.560426 60.970074 75.26525 75.26525 
+C 60.970074 89.560426 52.938 108.951568 52.938 129.168 
+C 52.938 149.384432 60.970074 168.775574 75.26525 183.07075 
+C 89.560426 197.365926 108.951568 205.398 129.168 205.398 
+z
+" clip-path="url(#p9aa23971b0)" style="fill: #f3d9cb; stroke: #0f1b2d; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 130.585169 127.750831 
+Q 156.232119 102.103881 181.879069 76.456931 
+" style="fill: none; stroke: #0f1b2d; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <defs>
+     <path id="md3d049a37e" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0f1b2d"/>
+    </defs>
+    <g clip-path="url(#p9aa23971b0)">
+     <use xlink:href="#md3d049a37e" x="129.168" y="129.168" style="fill: #0f1b2d; stroke: #0f1b2d"/>
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="fill: #0f1b2d; font: 13px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="119.2581" y="142.1271" transform="rotate(-0 119.2581 142.1271)">O</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #0f1b2d; font: 13px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="145.9386" y="97.1514" transform="rotate(-0 145.9386 97.1514)">R</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 197.82003 166.672775 
+Q 214.461062 175.763812 229.139759 183.782821 
+" style="fill: none; stroke: #1f4fd8; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 226.333132 179.742667 
+L 229.139759 183.782821 
+L 224.223659 183.60403 
+z
+" style="fill: #1f4fd8; stroke: #1f4fd8; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <!-- $\mathbf{e}_r$ -->
+    <g style="fill: #1f4fd8" transform="translate(231.039778 174.840313)">
+     <text>
+      <tspan style="font: 700 13px 'DejaVu Sans'" x="0" y="-0.71875">e</tspan>
+      <tspan style="font: oblique 9.1px 'DejaVu Sans'" x="8.941309" y="1.4140625">r</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- $T(r,t)$ -->
+    <g style="fill: #0f1b2d" transform="translate(111.553 94.8645)">
+     <text>
+      <tspan style="font: oblique 13px 'DejaVu Sans'" x="0 13.012695 25.022461" y="-0.140625">Trt</tspan>
+      <tspan style="font: 13px 'DejaVu Sans'" x="7.940918 18.357422 30.119629" y="-0.140625">(,)</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_5">
+    <text style="fill: #5b6577; font: 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="129.168" y="174.906" transform="rotate(-0 129.168 174.906)">sphere</text>
+   </g>
+   <g id="text_6">
+    <!-- bath at $T_\infty = T_0 - \Delta T$ -->
+    <g style="fill: #0f1b2d" transform="translate(14.823 26.2575)">
+     <text>
+      <tspan style="font: 11px 'DejaVu Sans'" x="0 6.982422 13.723145 18.036133 25.007812 28.504395 35.245117 39.558105 58.631934 84.053857 95.413721" y="-0.640625">bath at =−Δ</tspan>
+      <tspan style="font: oblique 11px 'DejaVu Sans'" x="43.054688 69.991797 102.938623" y="-0.640625">TTT</tspan>
+      <tspan style="font: 7.7px 'DejaVu Sans'" x="49.773926 76.711035" y="1.1640625">∞0</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- surface $r = R$: $T = T_\infty$, free of stress -->
+    <g style="fill: #0f1b2d" transform="translate(14.823 243.513)">
+     <text>
+      <tspan style="font: 10px 'DejaVu Sans'" x="0 5.209961 11.547852 15.65918 19.179688 25.307617 30.805664 36.958008 46.196289 63.47168 66.84082 78.076172 100.616211 103.794922 106.973633 110.494141 114.605469 120.757812 126.910156 130.088867 136.207031 139.727539 142.90625 148.116211 152.037109 156.148438 162.300781 167.510742" y="-0.40625">surface =: =, free of stress</tspan>
+      <tspan style="font: oblique 10px 'DejaVu Sans'" x="40.136719 56.523438 70.019531 88.40332" y="-0.40625">rRTT</tspan>
+      <tspan style="font: 7px 'DejaVu Sans'" x="94.511719" y="1.234375">∞</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9aa23971b0">
+   <rect x="7.2" y="7.2" width="243.936" height="243.936"/>
+  </clipPath>
+ </defs>
+</svg>
